@@ -82,7 +82,11 @@ document.querySelectorAll('.js-add-to-cart')
     });
     }
 
-    
-    console.log(cart);
+    let totalQuantity = 0;
+    cart.forEach((sum) => {
+      totalQuantity += sum.quantity;
+    });
+
+    document.querySelector('.js-cart-quantity').innerHTML = totalQuantity;
   });
 });
