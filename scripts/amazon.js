@@ -1,7 +1,10 @@
+import{cart} from '../data/cart.js';
+
+
 let productsHTML = '';
 
 
-products.forEach((product) =>{
+ cart.forEach((item) >{
     productsHTML = productsHTML + `
         <div class="product-container">
           <div class="product-image-container">
@@ -26,7 +29,7 @@ products.forEach((product) =>{
           </div>
 
           <div class="product-quantity-container">
-            <select>
+            <select >
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -52,19 +55,19 @@ products.forEach((product) =>{
             Add to Cart
           </button>
         </div>
-    `;
+    `
 })  
 
 
 
-document.querySelector('.js-products-grid').
-innerHTML = productsHTML;
+document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart')
 .forEach((button) => {
   button.addEventListener('click',() => {
     const productId = button.dataset.productId;
     
+  
     let matchingItem;                      //负责接受找到的地址
 
     cart.forEach((item) => {
