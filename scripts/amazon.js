@@ -1,10 +1,11 @@
 import{cart} from '../data/cart.js';
+import {products} from '../data/products.js'; // 核心原因在这里
 
 
 let productsHTML = '';
 
 
- cart.forEach((item) >{
+products.forEach((product) =>{
     productsHTML = productsHTML + `
         <div class="product-container">
           <div class="product-image-container">
