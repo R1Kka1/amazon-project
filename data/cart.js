@@ -58,3 +58,17 @@ export function removeFromCart(productId){
   
   saveToStorage();
 }
+
+export function updateDeliveryOption(productId,deliveryOptionId){
+  let matchingItem;                      //负责接受找到的地址
+
+  cart.forEach((cartItem) => {
+    if(productId === cartItem.productId){//如果找到相同名字，就把地址赋值给matchingItem
+      matchingItem = cartItem;
+    }
+  });
+
+  matchingItem.deliveryOptionId = deliveryOptionId;
+
+  saveToStorage();
+}
