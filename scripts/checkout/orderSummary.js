@@ -1,4 +1,4 @@
-import {cart,removeFromCart,updateDeliveryOption} from '../../data/cart.js';     
+import {cart,removeFromCart,updateDeliveryOption,calculateCartQuantity} from '../../data/cart.js';     
 import { products,getProduct} from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
@@ -127,6 +127,10 @@ export function renderOrderSummary(){
           container.remove();
 
           renderPaymentSummary();
+
+          const cartQuantity = calculateCartQuantity();
+          // 🎯 降维打击：只改 span 肚子里的数字
+          document.querySelector('.js-items-summary').innerHTML = cartQuantity;
       });
     });
 
@@ -140,9 +144,13 @@ export function renderOrderSummary(){
       的简写
       */
       updateDeliveryOption(productId,deliveryOptionId)
+      
       renderOrderSummary();
       renderPaymentSummary();
     });
   });
+  const cartQuantity = calculateCartQuantity();
+  // 🎯 降维打击：只改 span 肚子里的数字
+  document.querySelector('.js-items-summary').innerHTML = cartQuantity;
 }
 

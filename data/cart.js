@@ -38,11 +38,15 @@ export function addToCart(productId) {
       cart.push({
       productId: productId,
       quantity: 1,
-      dileveryOptionId: '1'
+      deliveryOptionId: '1'
     });
     }
 
     saveToStorage();
+    const cartQuantity = calculateCartQuantity();
+    // 🎯 降维打击：只改 span 肚子里的数字
+    document.querySelector('.js-items-summary').innerHTML = cartQuantity;
+  
 }
 
 export function removeFromCart(productId){
@@ -55,8 +59,12 @@ export function removeFromCart(productId){
   });
 
   cart = newCart;
+
   
+
   saveToStorage();
+
+  
 }
 
 export function updateDeliveryOption(productId,deliveryOptionId){
@@ -71,4 +79,13 @@ export function updateDeliveryOption(productId,deliveryOptionId){
   matchingItem.deliveryOptionId = deliveryOptionId;
 
   saveToStorage();
+}
+
+export function calculateCartQuantity(){
+  let cartQuantity = 0;
+
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+  return cartQuantity;
 }
