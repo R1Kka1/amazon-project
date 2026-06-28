@@ -1,4 +1,6 @@
+
 export let cart;
+
 
 loadFromStorage();
 
@@ -21,20 +23,14 @@ export function loadFromStorage(){
   }
 }
 
-function saveToStorage(){
+export function saveToStorage(){
   localStorage.setItem('cart',JSON.stringify(cart));
 }
 
 
 
 export function addToCart(productId) {
-    let matchingItem;                      //负责接受找到的地址
-
-    cart.forEach((cartItem) => {
-      if(productId === cartItem.productId){//如果找到相同名字，就把地址赋值给matchingItem
-        matchingItem = cartItem;
-      }
-    });
+    let matchingItem = findProduct(productId);                    //负责接受找到的地址
 
     if(matchingItem){                      //如果matchingItem是有值的，自增
       matchingItem.quantity += 1;
@@ -47,12 +43,22 @@ export function addToCart(productId) {
     }
 
     saveToStorage();
-    //const cartQuantity = calculateCartQuantity();
-    // 🎯 降维打击：只改 span 肚子里的数字
-    //document.querySelector('.js-items-summary').innerHTML = cartQuantity;
-  
+
+    updateCartQuantityDOM();
 }
 
+export function findProduct(productId){
+  let matchingItem;                      //负责接受找到的地址
+
+  cart.forEach((cartItem) => {
+    if(productId === cartItem.productId){//如果找到相同名字，就把地址赋值给matchingItem
+      matchingItem = cartItem;
+    }
+  });
+  return matchingItem;
+}
+
+//删除
 export function removeFromCart(productId){
   const newCart = [];
   
@@ -64,13 +70,11 @@ export function removeFromCart(productId){
 
   cart = newCart;
 
-  
-
   saveToStorage();
 
-  
 }
 
+//计算配送日期
 export function updateDeliveryOption(productId,deliveryOptionId){
   let matchingItem;                      //负责接受找到的地址
 
@@ -85,6 +89,7 @@ export function updateDeliveryOption(productId,deliveryOptionId){
   saveToStorage();
 }
 
+//计算购物车总数
 export function calculateCartQuantity(){
   let cartQuantity = 0;
 
@@ -92,6 +97,14 @@ export function calculateCartQuantity(){
     cartQuantity += cartItem.quantity;
   });
   return cartQuantity;
+}
+
+//更新购物车
+export function updateCartQuantityDOM() {
+    let cartQuantity = 0;
+    cartQuantity = calculateCartQuantity();
+
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 }
 
 export function loadCart(fun){
@@ -106,4 +119,10 @@ export function loadCart(fun){
 
   xhr.open('GET', 'https://supersimplebackend.dev/cart');
   xhr.send();
+}
+
+//更新结算页面上面Items数据
+export function updateCheckoutItems(){
+  const cartItemsSummary = calculateCartQuantity();
+  document.querySelector('.js-items-summary').innerHTML = cartItemsSummary;
 }

@@ -81,14 +81,46 @@ export function renderPaymentSummary(){
                     cart: cart
                 })
             });
+            if(response.ok){
+            const order = await response.json();
+            addOrder(order);
 
-        const order = await response.json();
-        addOrder(order);
-
+            window.location.href = 'orders.html';
+            }else{
+                console.log(`server error : ${response.status}`);
+                showErrorWindow('服务器开小差了，创建订单失败！');
+            }
         } catch (error) {
             console.log('Unexpected error. Please try again later.');
+            showErrorWindow('网络连接失败，请检查您的网络设置！');
         }
-
-        window.location.href = 'orders.html';
+        
     });
+}
+
+function showErrorWindow(massage){
+    const alertBox = document.createElement('div');
+
+    alertBox.style.cssText=`
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        padding: 15px 30px;
+        border-radius: 5px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        z-index: 9999; /* 确保它死死压在亚马逊页面的最顶层 */
+        font-weight: bold;       
+    `;
+
+    alertBox.innerHTML = `提示：${massage}`;
+
+    document.body.appendChild(alertBox);
+
+    setTimeout(() => {
+    alertBox.remove();
+    }, 3000);
 }

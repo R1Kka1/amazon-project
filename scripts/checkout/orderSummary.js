@@ -1,4 +1,4 @@
-import {cart,removeFromCart,updateDeliveryOption,calculateCartQuantity} from '../../data/cart.js';     
+import {cart,removeFromCart,updateDeliveryOption,calculateCartQuantity,updateCheckoutItems,findProduct,saveToStorage} from '../../data/cart.js';     
 import { products,getProduct} from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
@@ -50,9 +50,11 @@ export function renderOrderSummary(){
                   </div>
                   <div class="product-quantity js-product-quantity-${matchingProduct.id}">
                     <span>
-                      Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+                      Quantity: <span class="js-quantity-label-${productId}">${cartItem.quantity}</span>
                     </span>
-                    <span class="update-quantity-link link-primary">
+                    <span class="update-quantity-link link-primary js-update-link
+                      js-update-link-${matchingProduct.id}"
+                      data-product-id="${matchingProduct.id}">
                       Update
                     </span>
                     <span class="delete-quantity-link link-primary js-delete-link
@@ -118,6 +120,7 @@ export function renderOrderSummary(){
 
   document.querySelector('.js-order-summary').innerHTML = cartSummartHTML;
 
+  //删除 购物车商品
   document.querySelectorAll('.js-delete-link')
     .forEach((link) =>{
       link.addEventListener('click', () =>{
@@ -131,10 +134,36 @@ export function renderOrderSummary(){
           container.remove();
 
           renderPaymentSummary();
-
+          updateCheckoutItems();
           //const cartQuantity = calculateCartQuantity();
           // 🎯 降维打击：只改 span 肚子里的数字
           //document.querySelector('.js-items-summary').innerHTML = cartQuantity;
+      });
+    });
+
+    document.querySelectorAll('.js-update-link')
+    .forEach((link) =>{
+      link.addEventListener('click', () =>{
+        
+        const productId = link.dataset.productId;
+
+        const container = document.querySelector(
+          `.js-cart-item-container-${productId}`
+        );
+        let matchingItem;
+        matchingItem = findProduct(productId);
+        if(matchingItem){
+          matchingItem.quantity+=1;
+        }
+        saveToStorage();
+
+        const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
+        if (quantityLabel && matchingItem) {
+        quantityLabel.innerHTML = matchingItem.quantity;
+        }
+        renderPaymentSummary();
+        updateCheckoutItems();
+          
       });
     });
 
@@ -158,3 +187,4 @@ export function renderOrderSummary(){
   //document.querySelector('.js-items-summary').innerHTML = cartQuantity;
 }
 
+updateCheckoutItems();
