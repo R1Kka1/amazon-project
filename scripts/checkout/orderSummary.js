@@ -57,6 +57,11 @@ export function renderOrderSummary(){
                       data-product-id="${matchingProduct.id}">
                       Update
                     </span>
+                    <span class="reduce-quantity-link link-primary js-reduce-link
+                      js-reduce-link-${matchingProduct.id}"
+                      data-product-id="${matchingProduct.id}">
+                      Reduce
+                    </span>
                     <span class="delete-quantity-link link-primary js-delete-link
                       js-delete-link-${matchingProduct.id}" 
                       data-product-id="${matchingProduct.id}">
@@ -141,6 +146,7 @@ export function renderOrderSummary(){
       });
     });
 
+    //update
     document.querySelectorAll('.js-update-link')
     .forEach((link) =>{
       link.addEventListener('click', () =>{
@@ -185,6 +191,51 @@ export function renderOrderSummary(){
   const cartQuantity = calculateCartQuantity();
   // 🎯 降维打击：只改 span 肚子里的数字
   //document.querySelector('.js-items-summary').innerHTML = cartQuantity;
+
+
+
+
+  document.querySelectorAll('.js-reduce-link').forEach((element) => {
+    element.addEventListener('click',() => {
+      const productId = element.dataset.productId;
+      const matchingItem = findProduct(productId);
+
+      if(!matchingItem) return;
+      
+      if(matchingItem.quantity> 1 ){
+        matchingItem.quantity-=1;
+
+        
+        const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
+        if (quantityLabel && matchingItem) {
+        quantityLabel.innerHTML = matchingItem.quantity;
+        }
+      }else{
+
+        removeFromCart(productId);
+        saveToStorage();
+        const container = document.querySelector(
+          `.js-cart-item-container-${productId}`
+        );
+        if (container) {
+          container.remove();
+        }
+
+        // 💡 关键点：既然商品已经从页面删除了，后面的更新数量逻辑就不用走了，直接 return
+        renderPaymentSummary();
+        updateCheckoutItems();
+        return;
+        
+      }
+      
+
+      renderPaymentSummary();
+      updateCheckoutItems();
+    })
+  });
+
+
+
 }
 
 updateCheckoutItems();
