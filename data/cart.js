@@ -29,22 +29,21 @@ export function saveToStorage(){
 
 
 
-export function addToCart(productId) {
+export function addToCart(productId,quantity) {
     let matchingItem = findProduct(productId);                    //负责接受找到的地址
 
     if(matchingItem){                      //如果matchingItem是有值的，自增
-      matchingItem.quantity += 1;
+      matchingItem.quantity += quantity;
     } else{
       cart.push({
       productId: productId,
-      quantity: 1,
+      quantity: quantity,
       deliveryOptionId: '1'
     });
     }
 
     saveToStorage();
 
-    updateCartQuantityDOM();
 }
 
 export function findProduct(productId){
@@ -99,13 +98,6 @@ export function calculateCartQuantity(){
   return cartQuantity;
 }
 
-//更新购物车
-export function updateCartQuantityDOM() {
-    let cartQuantity = 0;
-    cartQuantity = calculateCartQuantity();
-
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-}
 
 export function loadCart(fun){
   const xhr = new XMLHttpRequest();

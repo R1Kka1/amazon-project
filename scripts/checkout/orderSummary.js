@@ -126,11 +126,11 @@ export function renderOrderSummary(){
       link.addEventListener('click', () =>{
         const productId = link.dataset.productId;
         removeFromCart(productId);
-
+       
         const container = document.querySelector(
           `.js-cart-item-container-${productId}`
         );
-        
+       
           container.remove();
 
           renderPaymentSummary();
@@ -188,3 +188,4 @@ export function renderOrderSummary(){
 }
 
 updateCheckoutItems();
+

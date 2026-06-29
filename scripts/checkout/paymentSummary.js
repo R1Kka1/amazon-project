@@ -66,38 +66,13 @@ export function renderPaymentSummary(){
     </button>
   `;
   
-  document.querySelector('.js-payment-summary')
+    document.querySelector('.js-payment-summary')
     .innerHTML = paymentSummaryHTML;
 
-  document.querySelector('.js-place-order')
-    .addEventListener('click', async () => {
-        try {
-            const response = await fetch('https://supersimplebackend.dev/orders', {
-                method: 'POST',
-                headers: {
-                    'Content-Type':'application/json'    
-                },
-                body: JSON.stringify({
-                    cart: cart
-                })
-            });
-            if(response.ok){
-            const order = await response.json();
-            addOrder(order);
-
-            window.location.href = 'orders.html';
-            }else{
-                console.log(`server error : ${response.status}`);
-                showErrorWindow('服务器开小差了，创建订单失败！');
-            }
-        } catch (error) {
-            console.log('Unexpected error. Please try again later.');
-            showErrorWindow('网络连接失败，请检查您的网络设置！');
-        }
-        
-    });
+    addEventListenerToOrder();
 }
 
+//error状态提示
 function showErrorWindow(massage){
     const alertBox = document.createElement('div');
 
@@ -123,4 +98,48 @@ function showErrorWindow(massage){
     setTimeout(() => {
     alertBox.remove();
     }, 3000);
+}
+
+//添加监听事件 到 place order
+function addEventListenerToOrder(){
+    
+    const button = document.querySelector('.js-place-order');
+    document.querySelector('.js-place-order')
+    .addEventListener('click', async () => {
+
+        button.disabled = true;
+        button.innerText = 'Placing order...';
+
+        try {
+            const response = await fetch('https://supersimplebackend.dev/orders', {
+                method: 'POST',
+                headers: {
+                    'Content-Type':'application/json'    
+                },
+                body: JSON.stringify({
+                    cart: cart
+                })
+            });
+            if(response.ok){
+            const order = await response.json();
+            addOrder(order);
+
+            window.location.href = 'orders.html';
+            }else{
+                console.log(`server error : ${response.status}`);
+                showErrorWindow('服务器开小差了，创建订单失败！');
+            }
+        } 
+
+        catch (error) {
+            console.log('Unexpected error. Please try again later.');
+            showErrorWindow('网络连接失败，请检查您的网络设置！');
+        }
+
+        finally{
+            button.disabled = false;
+            button.innerHTML = 'Place your order';
+        }
+        
+    });
 }

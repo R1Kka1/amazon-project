@@ -1,6 +1,7 @@
-import{cart, addToCart,updateCartQuantityDOM} from '../data/cart.js';
+import{cart, addToCart} from '../data/cart.js';
 import {products,loadProducts} from '../data/products.js'; 
 import { formatCurrency } from './utils/money.js';
+import { updateCartQuantityDOM } from '../data/cartUI.js';
 
 loadProducts(renderProductsGrid);
 
@@ -69,7 +70,7 @@ function  renderProductsGrid(){
 
   document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-
+/*
   //购物车update
   function updateCartQuatity() {
     let totalQuantity = 0;
@@ -79,18 +80,22 @@ function  renderProductsGrid(){
 
       document.querySelector('.js-cart-quantity').innerHTML = totalQuantity;
   }
+*/
 
   //加入购物车
   document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
     button.addEventListener('click',() => {
       const productId = button.dataset.productId;
+
+      const productContainer = button.closest('.product-container');
+      const quantitySelector = productContainer.querySelector('.product-quantity-container select');
+      const quantity = Number(quantitySelector.value);
       
-      addToCart(productId);
-      updateCartQuatity();
+      addToCart(productId,quantity);
+      updateCartQuantityDOM(); 
     });
   });
 }
 
-
-  updateCartQuantityDOM();
+updateCartQuantityDOM();
