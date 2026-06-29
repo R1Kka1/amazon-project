@@ -29,7 +29,7 @@ export function saveToStorage(){
 
 
 
-export function addToCart(productId,quantity) {
+export function addToCart(productId,quantity = 1) {
     let matchingItem = findProduct(productId);                    //负责接受找到的地址
 
     if(matchingItem){                      //如果matchingItem是有值的，自增
@@ -116,5 +116,7 @@ export function loadCart(fun){
 //更新结算页面上面Items数据
 export function updateCheckoutItems(){
   const cartItemsSummary = calculateCartQuantity();
-  document.querySelector('.js-items-summary').innerHTML = cartItemsSummary;
+  const itemsElement = document.querySelector('.js-items-summary');
+  if(!itemsElement) return;
+  itemsElement.innerHTML = cartItemsSummary;
 }
