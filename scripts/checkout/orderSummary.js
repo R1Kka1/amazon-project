@@ -203,10 +203,10 @@ export function renderOrderSummary(){
       if(!matchingItem) return;
       
       if(matchingItem.quantity> 1 ){
-        matchingItem.quantity-=1;
+        matchingItem.quantity -= 1;
 
-        
         const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
+        
         if (quantityLabel && matchingItem) {
         quantityLabel.innerHTML = matchingItem.quantity;
         }
