@@ -1,6 +1,7 @@
 import {formatCurrency} from '../scripts/utils/money.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { getProduct,loadProductsFetch } from './products.js';
+import { addToCart } from './cart.js';
 
 export const orders = JSON.parse(localStorage.getItem('orders')) || [];
 
@@ -56,6 +57,14 @@ export function renderOrders(){
     });
 
     document.querySelector('.js-orders-grid').innerHTML = ordersHTML;
+
+    document.querySelectorAll('.js-button-buyagain').forEach((element) => {
+        element.addEventListener('click',() => {
+            const productId = element.dataset.productId;
+
+            addToCart(productId);
+        })
+    })
 }
 
 function renderOrderProducts(products){
@@ -84,9 +93,11 @@ function renderOrderProducts(products){
                 <div class="product-quantity">
                     Quantity: ${productQuantity}
                 </div>
-                <button class="buy-again-button button-primary">
+                <button class="buy-again-button button-primary js-button-buyagain"
+                data-product-id="${matchingProduct.id}">
                     <img class="buy-again-icon" src="images/icons/buy-again.png">
-                    <span class="buy-again-message">Buy it again</span>
+                    <span class="buy-again-message
+                     " >Buy it again</span>
                 </button>
                 </div>
 

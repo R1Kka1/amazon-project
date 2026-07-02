@@ -1,4 +1,4 @@
-import { cart,calculateCartQuantity } from "../../data/cart.js";
+import { cart,calculateCartQuantity,clearCart } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import {formatCurrency, totalMoney,calculateProductPriceCents,calculateShippingPriceCents} from "../utils/money.js"
@@ -131,8 +131,8 @@ function addEventListenerToOrder(){
             });
             if(response.ok){
             const order = await response.json();
-            addOrder(order);
-
+            addOrder(order);  
+            clearCart();
             window.location.href = 'orders.html';
             }else{
                 console.log(`server error : ${response.status}`);
