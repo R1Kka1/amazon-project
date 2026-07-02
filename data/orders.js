@@ -1,7 +1,7 @@
 import {formatCurrency} from '../scripts/utils/money.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { getProduct,loadProductsFetch } from './products.js';
-import { addToCart } from './cart.js';
+import { addToCart,calculateCartQuantity } from './cart.js';
 
 export const orders = JSON.parse(localStorage.getItem('orders')) || [];
 
@@ -65,6 +65,7 @@ export function renderOrders(){
             addToCart(productId);
         })
     })
+    updateOrderQuantity();
 }
 
 function renderOrderProducts(products){
@@ -114,13 +115,15 @@ function renderOrderProducts(products){
     return orderProductsHTML;
 }
 
-
+function updateOrderQuantity(){
+    document.querySelector('.js-order-cart-quantity').innerHTML = calculateCartQuantity();
+}
 
 
 async function loadOrderPage(){
     try{
         await loadProductsFetch();
-        renderOrders();;
+        renderOrders();
     }catch(error){
         console.log('Unexpected error. Please try again later.');
     }
