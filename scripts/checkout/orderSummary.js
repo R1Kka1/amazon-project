@@ -1,3 +1,4 @@
+/*
 import {cart,removeFromCart,updateDeliveryOption,calculateCartQuantity,updateCheckoutItems,findProduct,saveToStorage} from '../../data/cart.js';     
 import { products,getProduct} from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
@@ -181,7 +182,7 @@ export function renderOrderSummary(){
       const productId = element.dataset.productId;
       const deliveryOptionId = element.dataset.deliveryOptionId;
       的简写
-      */
+      
       updateDeliveryOption(productId,deliveryOptionId)
       
       renderOrderSummary();
@@ -240,3 +241,4 @@ export function renderOrderSummary(){
 
 updateCheckoutItems();
 
+*/

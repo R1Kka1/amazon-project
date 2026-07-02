@@ -125,7 +125,7 @@ async function loadOrderPage(){
         await loadProductsFetch();
         renderOrders();
     }catch(error){
-        console.log('Unexpected error. Please try again later.');
+        console.log(error);
     }
     
 }

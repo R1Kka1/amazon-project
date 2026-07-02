@@ -63,6 +63,29 @@ export function removeFromCart(productId){
   saveToStorage();
 
 }
+//update +1
+export function addCartItemQuantity(productId){
+    let matchingItem;
+      matchingItem = findProduct(productId);
+      if(matchingItem){
+        matchingItem.quantity+=1;
+      }
+    saveToStorage();
+    return matchingItem;
+}
+//reduce -1 
+export function reduceCartItemQuantity(productId){
+  const matchingItem = findProduct(productId);
+  if(!matchingItem) return;
+
+  if (matchingItem.quantity > 1) {
+    matchingItem.quantity -= 1;
+    saveToStorage();
+    return matchingItem;
+  } else {
+    removeFromCart(productId); // 内部已 saveToStorage
+  }
+}
 
 //计算配送日期
 export function updateDeliveryOption(productId,deliveryOptionId){
@@ -112,6 +135,7 @@ export function updateCheckoutItems(){
   itemsElement.innerHTML = cartItemsSummary;
 }
 
+//在点击结算时 清空购物车
 export function clearCart(){
   cart=[];
   saveToStorage();
