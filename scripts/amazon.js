@@ -3,14 +3,35 @@ import {products,loadProducts} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 import { updateCartQuantityDOM } from '../data/cartUI.js';
 
-loadProducts(renderProductsGrid);
+loadProducts(() => {
+  renderProductsGrid();
+
+  const searchInput = document.querySelector('.search-bar');
+  if(searchInput){
+    searchInput.addEventListener('input',(e) => {
+      console.log("button yes");
+      const keyword = e.target.value.trim().toLowerCase();
+      let filtered;
+
+      if(keyword === ''){
+        filtered = products;
+      }else{
+        filtered = products.filter(product => product.name.toLowerCase().includes(keyword));
+      }
+      renderProductsGrid(filtered);
+    });
+  }
+});
 
 
-function  renderProductsGrid(){
+
+
+
+function  renderProductsGrid(productsToRender = products){
 
   let productsHTML = '';
 
-  products.forEach((product) =>{
+  productsToRender.forEach((product) =>{
       productsHTML = productsHTML + `
           <div class="product-container">
             <div class="product-image-container">
@@ -99,3 +120,4 @@ function  renderProductsGrid(){
 }
 
 updateCartQuantityDOM();
+
