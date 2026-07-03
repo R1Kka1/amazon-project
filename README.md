@@ -24,26 +24,6 @@ JavaScript (ES6+)
 Git & GitHub
 
 
-📁 Project Structure
-amazon-project/
-│
-├── index.html
-├── checkout.html
-├── orders.html
-│
-├── js/
-│   ├── cart.js
-│   ├── products.js
-│   ├── orders.js
-│   ├── checkout.js
-│   ├── utils.js
-│
-├── styles/
-│   ├── amazon.css
-│   ├── checkout.css
-│
-├── images/
-└── data/
 
 ⚙️ How to Run Locally
 # 1. Clone repository
