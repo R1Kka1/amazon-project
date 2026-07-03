@@ -27,7 +27,7 @@ Git & GitHub
 
 ⚙️ How to Run Locally
 # 1. Clone repository
-git clone https://github.com/your-username/amazon-project.git
+git clone https://github.com/R1Kka1/amazon-project.git
 # 2. Open project folder
 cd amazon-project
 # 3. Open index.html in browser
