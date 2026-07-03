@@ -68,7 +68,7 @@ export function addCartItemQuantity(productId){
     let matchingItem;
       matchingItem = findProduct(productId);
       if(matchingItem){
-        matchingItem.quantity+=1;
+        matchingItem.quantity += 1;
       }
     saveToStorage();
     return matchingItem;

@@ -1,60 +1,47 @@
-import { removeFromCart,addCartItemQuantity,updateDeliveryOption, reduceCartItemQuantity,findProduct } from "../../data/cart.js";
+import { removeFromCart,addCartItemQuantity,updateDeliveryOption, reduceCartItemQuantity } from "../../data/cart.js";
 import { refreshUI } from "./refreshUI.js";
-export function addEventListenerToorderSummary(){
-    
-    document.querySelectorAll('.js-delete-link').forEach((link) => {
-        link.addEventListener('click',() => {
-            const productId = link.dataset.productId;
+export function initCheckout(){
+    const orderSummaryE1 = document.querySelector('.js-order-summary');
+    if(!orderSummaryE1) return;
+
+    orderSummaryE1.addEventListener('click',(event) => {
+        //delete
+        const deleteBtn = event.target.closest('.js-delete-link');
+        if(deleteBtn){
+            const productId = deleteBtn.dataset.productId;
             removeFromCart(productId);
-            
-            const container = document.querySelector(
-                `.js-cart-item-container-${productId}`
-            );
-            
-            container.remove();
-
             refreshUI();
-            
-        });
-    });
+            return;
+        }
 
-    //update
-    document.querySelectorAll('.js-update-link').forEach((link) => {
-        link.addEventListener('click', () =>{
-            
-            const productId = link.dataset.productId;
+        //update
+        const updateBtn = event.target.closest('.js-update-link');
+        if(updateBtn){
+            const productId = updateBtn.dataset.productId;
             addCartItemQuantity(productId);
-
             refreshUI();
-        });
-    });
+            return;
+        } 
 
-    document.querySelectorAll('.js-delivery-option').forEach((element) => {
-        element.addEventListener('click',() => {
-            
-          const {productId,deliveryOptionId} = element.dataset;
-          /*
-          const productId = element.dataset.productId;
-          const deliveryOptionId = element.dataset.deliveryOptionId;
-          的简写
-          */
-          updateDeliveryOption(productId,deliveryOptionId)
+        //reduce
+        const reduceBtn = event.target.closest('.js-reduce-link');
+        if(reduceBtn){
+            const productId = reduceBtn.dataset.productId;
           
-          refreshUI();
-        });
-    });
+            reduceCartItemQuantity(productId);
+                
+            refreshUI();
+            return;
+        }
 
-    document.querySelectorAll('.js-reduce-link').forEach((element) => {
-        element.addEventListener('click',() => {
-            
-          const productId = element.dataset.productId;
-          const matchingItem = findProduct(productId);
+        //develivery
+        const deliveryOption = event.target.closest('.js-delivery-option');
+        if(deliveryOption){
+            const {productId,deliveryOptionId} = deliveryOption.dataset;
+            updateDeliveryOption(productId,deliveryOptionId);
+            refreshUI();
+            return;
+        }
+    });
     
-          if(!matchingItem) return;
-          
-          reduceCartItemQuantity(productId);
-            
-        refreshUI();
-        })
-      });
 }

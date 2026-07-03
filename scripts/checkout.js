@@ -3,7 +3,7 @@ import { renderPaymentSummary } from "./checkout/paymentSummary.js";
 import { loadProducts,loadProductsFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 import {refreshUI} from "./checkout/refreshUI.js"
-import { addEventListenerToorderSummary } from "./checkout/orderSummaryController.js"; 
+import { initCheckout } from "./checkout/orderSummaryController.js"; 
 // import "../data/cart-class.js";
 // import '../data/backend-practice.js';
 
@@ -22,7 +22,7 @@ async function loadPage(){
         })
 
         refreshUI();
-        addEventListenerToorderSummary();
+        initCheckout();
     } catch (error) {
         console.log(error);
     }
