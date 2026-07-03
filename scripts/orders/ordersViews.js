@@ -1,25 +1,14 @@
-import {formatCurrency} from '../scripts/utils/money.js'
+import {formatCurrency} from '../utils/money.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { getProduct,loadProductsFetch } from './products.js';
-import { addToCart,calculateCartQuantity } from './cart.js';
-
-export const orders = JSON.parse(localStorage.getItem('orders')) || [];
-
-export function addOrder(order) {
-    orders.unshift(order);
-    saveToStorage();
-}
-
-function saveToStorage() {
-    localStorage.setItem('orders',JSON.stringify(orders));
-}
-console .log (orders);
+import { getProduct,loadProductsFetch } from '../../data/products.js';
 
 
-export function renderOrders(){
+
+
+export function renderOrders(ordersData = []){
     let ordersHTML = '';
 
-    orders.forEach((order) => {
+    ordersData.forEach((order) => {
         const orderId = order.id;
         const totalCents = formatCurrency(order.totalCostCents);
         const orderTime = order.orderTime;
@@ -27,7 +16,7 @@ export function renderOrders(){
 
         ordersHTML += `
             
-                <div class="order-container">
+                <div class="order-container js-order-container">
                 
                 <div class="order-header">
                     <div class="order-header-left-section">
@@ -58,6 +47,7 @@ export function renderOrders(){
 
     document.querySelector('.js-orders-grid').innerHTML = ordersHTML;
 
+    /*
     document.querySelectorAll('.js-button-buyagain').forEach((element) => {
         element.addEventListener('click',() => {
             const productId = element.dataset.productId;
@@ -66,6 +56,7 @@ export function renderOrders(){
         })
     })
     updateOrderQuantity();
+    */
 }
 
 function renderOrderProducts(products){
@@ -114,20 +105,3 @@ function renderOrderProducts(products){
     });
     return orderProductsHTML;
 }
-
-function updateOrderQuantity(){
-    document.querySelector('.js-order-cart-quantity').innerHTML = calculateCartQuantity();
-}
-
-
-async function loadOrderPage(){
-    try{
-        await loadProductsFetch();
-        renderOrders();
-    }catch(error){
-        console.log(error);
-    }
-    
-}
-
-loadOrderPage();

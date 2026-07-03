@@ -3,7 +3,7 @@ import { getProduct } from "../../data/products.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import {formatCurrency, totalMoney,calculateProductPriceCents,calculateShippingPriceCents} from "../utils/money.js"
 import { calculateTotalBeforeTax,calculateTaxCents } from "../utils/money.js";
-import { addOrder } from "../../data/orders.js";
+import { addOrder } from "../orders/orders.js";
 
 export function renderPaymentSummary(){
 /*
