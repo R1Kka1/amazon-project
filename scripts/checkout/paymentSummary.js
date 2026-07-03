@@ -134,6 +134,7 @@ function addEventListenerToOrder(){
             addOrder(order);  
             clearCart();
             window.location.href = 'orders.html';
+            return; 
             }else{
                 console.log(`server error : ${response.status}`);
                 showErrorWindow('服务器开小差了，创建订单失败！');

@@ -1,11 +1,11 @@
-
-import { renderPaymentSummary } from "./checkout/paymentSummary.js";
+import { renderPaymentSummary } from "./checkout/paymentSummaryViews.js";
 import { loadProducts,loadProductsFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 import {refreshUI} from "./checkout/refreshUI.js"
 import { initCheckout } from "./checkout/orderSummaryController.js"; 
 // import "../data/cart-class.js";
 // import '../data/backend-practice.js';
+import { initPaymentSummary } from "./checkout/paymentSummaryController.js";
 
 async function loadPage(){
     try{
@@ -23,6 +23,7 @@ async function loadPage(){
 
         refreshUI();
         initCheckout();
+        initPaymentSummary();
     } catch (error) {
         console.log(error);
     }
